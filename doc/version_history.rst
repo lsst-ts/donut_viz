@@ -15,6 +15,23 @@ Version History
 
 .. towncrier release notes start
 
+v5.0.0 (2026-12-01)
+===================
+
+New Features
+------------
+
+- Add ``pipelines/production/lsstCamRapidAnalysisPipeline_blitz_shadow_Bin1x.yaml`` and
+  ``_Bin2x.yaml``, for rapid analysis to run blitz alongside another AOS pipeline. They import
+  ``lsstCamRapidAnalysisPipeline_blitz.yaml`` without ``FormatBlitzTask``, and with the
+  ``zernikes`` output and the RubinTV upload off, so they write only blitz-named datasets. (`DM-56183 <https://rubinobs.atlassian.net//browse/DM-56183>`_)
+- Add a rapid-analysis blitz pipeline and a ``FormatBlitzUnpairedTask`` for
+  per-donut Zernikes in unpaired mode, and rewire ``FormatBlitzTask`` onto the
+  current ts_wep blitz schema so it no longer silently emits empty tables.
+  Also fixes the NaN-aware intrinsic averaging, keeps ``model_bkg``
+  two-dimensional, and returns correctly-shaped empty tables when no pairs exist. (`RSO-1059 <https://rubinobs.atlassian.net//browse/RSO-1059>`_)
+
+
 v4.14.0 (2026-11-26)
 ====================
 

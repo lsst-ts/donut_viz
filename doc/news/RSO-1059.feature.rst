@@ -1,5 +1,0 @@
-Add a rapid-analysis blitz pipeline and a ``FormatBlitzUnpairedTask`` for
-per-donut Zernikes in unpaired mode, and rewire ``FormatBlitzTask`` onto the
-current ts_wep blitz schema so it no longer silently emits empty tables.
-Also fixes the NaN-aware intrinsic averaging, keeps ``model_bkg``
-two-dimensional, and returns correctly-shaped empty tables when no pairs exist.
